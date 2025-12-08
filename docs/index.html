@@ -1,1 +1,33 @@
-<DOCTYPE html>
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Toca das Pythons 🐍</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <main class="cenario">
+        <h1 class="title">A Toca das Pythons 🐍</h1>
+        <div class="video-container">
+            <video id="video-cena" loop muted playsinline>
+                <source src="cobras.mp4" type="video/mp4">
+                
+            </video>
+        </div>
+
+        <div class="dialogue-box">
+            <h2 id="char-name">As Pythons 🐍</h2>
+            <p id="text-area">...</p>
+            
+            <div id="choices-area" class="choices">
+                <button onclick="iniciar()" class="btn-start">Acordar as cobras...</button>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
