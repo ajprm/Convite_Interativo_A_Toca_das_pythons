@@ -46,3 +46,23 @@ Se quiser testar na sua máquina:
 4.  Aceda no navegador: `http://localhost:8000`
 
 ## 📂 Estrutura de Arquivos
+├── docs/ 
+    ├── index.html # Estrutura principal 
+    ├── style.css # Estilos visuais (Tema Dark/Neon) 
+    ├── script.js # Lógica do jogo e sincronia
+    ├── cobras.mp4 # Vídeo em loop
+    ├── audios_gerais.mp3# 
+└── README.md
+
+## 📢 Sobre o Curso
+
+**Instrutora:** Anna Julia Santos  
+**Foco:** Lógica de Programação & Python
+
+O curso foi desenhado para simplificar conceitos complexos. O cronograma abrange:
+* 🔹 **Fundamentos:** Variáveis, loops e condicionais.
+* 🔹 **Raciocínio Lógico:** Como resolver problemas com código.
+* 🔹 **Projetos Práticos:** Criação de jogos 2D e sites básicos.
+
+---
+Desenvolvido com 💙 para o **Instituto Unidos de Paraisópolis**.
