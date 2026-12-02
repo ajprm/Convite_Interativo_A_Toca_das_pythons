@@ -1,68 +1,79 @@
-# 🐍 A Toca das Pythons - Convite Interativo
+# 🐍 A Toca das Pythons: Interactive Course Invitation
 
-> Uma experiência interativa para apresentar o curso de Python da ONG para jovens de 10 a 17 anos.
+An interactive, story-driven web page that invites **kids and teens (10–17)** to a Python course at **Instituto Unidos de Paraisópolis**, an NGO in São Paulo. Two snake mascots talk to the visitor RPG-style, with voice-over, synced video and a typewriter effect, ending with a sign-up button.
 
-![Status](https://img.shields.io/badge/Status-Concluído-success)
-![Tech](https://img.shields.io/badge/Tecnologia-HTML%20%7C%20CSS%20%7C%20JS-blue)
+### 👉 [Try it live](https://ajprm.github.io/Convite_Interativo_A_Toca_das_pythons/) *(turn the sound on)*
 
-## 🎯 O Projeto
-
-Este site funciona como um "Museu da Programação" ou uma exposição interativa. O objetivo é desmistificar a programação, mostrando que ela não é um "bicho de sete cabeças", mas sim algo divertido e acessível.
-
-O utilizador interage com duas cobras (mascotes do Python) que explicam, através de um vídeo sincronizado com áudio e texto, como funciona o curso e a lógica de programação.
-
-## ✨ Funcionalidades
-
-* **🎬 Vídeo Sincronizado:** O vídeo das personagens (cobras) apenas se move quando elas estão a falar.
-* **🔊 Dublagem Interativa:** Cada bloco de texto possui um áudio específico que é ativado pela interação do utilizador.
-* **⌨️ Efeito Typewriter:** O texto é digitado letra por letra, simulando um RPG clássico.
-* **📱 Responsivo:** Funciona em computadores e telemóveis.
-
-## 🛠️ Tecnologias Utilizadas
-
-* **HTML5:** Estrutura semântica (com uso de tags `<video>` e `<audio>`).
-* **CSS3:** Estilização com Flexbox, gradientes e fontes personalizadas (*Press Start 2P*).
-* **JavaScript (Vanilla):** Lógica de controle de estado, sincronia de áudio/vídeo e manipulação do DOM.
-
-## 🚀 Como Rodar Localmente
-
-Se quiser testar na sua máquina:
-
-1.  Clone este repositório:
-    ```bash
-    git clone [https://github.com/SEU-USUARIO/NOME-DO-REPO.git](https://github.com/SEU-USUARIO/NOME-DO-REPO.git)
-    ```
-2.  Entre na pasta:
-    ```bash
-    cd NOME-DO-REPO
-    ```
-3.  Inicie um servidor local (necessário para carregar os áudios corretamente):
-    * **Com Python:**
-        ```bash
-        python -m http.server
-        ```
-    * **Com VS Code:** Use a extensão *Live Server*.
-
-4.  Aceda no navegador: `http://localhost:8000`
-
-## 📂 Estrutura de Arquivos
-├── docs/ 
-    ├── index.html # Estrutura principal 
-    ├── style.css # Estilos visuais (Tema Dark/Neon) 
-    ├── script.js # Lógica do jogo e sincronia
-    ├── cobras.mp4 # Vídeo em loop
-    ├── audios_gerais.mp3# 
-└── README.md
-
-## 📢 Sobre o Curso
-
-**Instrutora:** Anna Julia Santos  
-**Foco:** Lógica de Programação & Python
-
-O curso foi desenhado para simplificar conceitos complexos. O cronograma abrange:
-* 🔹 **Fundamentos:** Variáveis, loops e condicionais.
-* 🔹 **Raciocínio Lógico:** Como resolver problemas com código.
-* 🔹 **Projetos Práticos:** Criação de jogos 2D e sites básicos.
+<p align="center">
+  <img src="images/dialogue.png" width="75%"/>
+</p>
 
 ---
-Desenvolvido com 💙 para o **Instituto Unidos de Paraisópolis**.
+
+## 🎯 Why I built it
+
+I volunteered as a Python teacher and coordinator at the NGO. Instead of a plain flyer, I wanted an invitation that already *felt* like programming: something interactive that shows coding is fun and approachable, not a "seven-headed beast".
+
+## ✨ Features
+
+- **Branching dialogue**: the visitor chooses questions ("Is it hard?", "What's the right age?") and the story follows different paths
+- **Voice-over per scene**: each dialogue block plays its own audio clip
+- **Synced animation**: the snake video plays only while the characters are speaking and pauses when the audio ends
+- **Typewriter effect**: text appears letter by letter, like a classic RPG
+- **Call to action**: the final scene opens the course sign-up form
+- **Responsive**: works on desktop and mobile
+
+## 🧠 How it works
+
+The whole conversation is a small **state machine** defined as a JavaScript object. Each scene has its text, audio file and the options that lead to the next scene:
+
+```js
+const historia = {
+  inicio: {
+    texto: "Ssshhhh... Quem ousa nos acordar?...",
+    audio: "audio_inicio.mp3",
+    opcoes: [
+      { texto: "Sim! Quero aprender Python.", proximo: "curiosidade" },
+      { texto: "Que lugar é este?",           proximo: "lugar" }
+    ]
+  },
+  // ...
+};
+```
+
+`irPara(scene)` clears the screen, plays the scene's audio and, **once the audio actually starts**, restarts the video and begins typing the text. When the audio ends (`onended`), it pauses the video, shows the full text and renders the next choices. If the browser blocks autoplay, it falls back gracefully and still shows the text.
+
+## 🛠️ Tech
+
+Vanilla **HTML5** (`<video>`, `<audio>`), **CSS3** (Flexbox, gradients, neon glow, *Press Start 2P* font) and **JavaScript** (DOM manipulation, Audio API, timers). No frameworks, hosted on **GitHub Pages**. The mascot video was generated with AI.
+
+## 🚀 Run locally
+
+```bash
+git clone https://github.com/ajprm/Convite_Interativo_A_Toca_das_pythons.git
+cd Convite_Interativo_A_Toca_das_pythons/docs
+python -m http.server 8000
+```
+
+Open `http://localhost:8000`. A local server is needed so the audio files load correctly.
+
+## 📁 Structure
+
+```
+docs/                 # Published with GitHub Pages
+├── index.html        # Page structure
+├── style.css         # Dark/neon theme
+├── script.js         # Story, audio/video sync, typewriter effect
+├── cobras.mp4        # Mascot video
+└── audio_*.mp3       # One voice clip per scene
+images/               # Screenshots for this README
+```
+
+## 📢 About the course
+
+**Instructor:** Anna Julia Santos · **Focus:** programming logic and Python
+Covers variables, loops and conditionals, problem solving with code, and hands-on projects like simple 2D games and websites.
+
+---
+
+Made with 💙 for **Instituto Unidos de Paraisópolis**.
